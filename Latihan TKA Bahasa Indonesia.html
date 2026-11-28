@@ -1,0 +1,486 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Latihan TKA Bahasa Indonesia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: kertas soal ujian. Teks bacaan di kiri (menempel di desktop), soal di kanan; satu kolom di ponsel. */
+:root{
+  --bg:#EEF3F0; --surface:#FFFFFF; --ink:#14221C; --muted:#53655D; --line:#D3DDD7;
+  --accent:#0E6B55; --on-accent:#FFFFFF; --accent-soft:#DCEFE7;
+  --ok:#17703A; --ok-soft:#DDF1E3; --bad:#A8281F; --bad-soft:#F9E0DD;
+  --font-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-read:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1613; --surface:#16211D; --ink:#E5EEE9; --muted:#9AAEA5; --line:#2A3A34;
+    --accent:#5ED0AE; --on-accent:#07201A; --accent-soft:#1C3A31;
+    --ok:#7DD99A; --ok-soft:#17321F; --bad:#FF9A90; --bad-soft:#3A1C19; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1613; --surface:#16211D; --ink:#E5EEE9; --muted:#9AAEA5; --line:#2A3A34;
+  --accent:#5ED0AE; --on-accent:#07201A; --accent-soft:#1C3A31;
+  --ok:#7DD99A; --ok-soft:#17321F; --bad:#FF9A90; --bad-soft:#3A1C19; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-ui); font-size:15px; line-height:1.55;
+  padding-block:18px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.bar h1{font-size:1.6rem;line-height:1.2;margin-top:2px}
+.bar .sub{color:var(--muted);max-width:60ch;margin-top:4px}
+.count{font-weight:600;font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.stepper{display:flex;flex-direction:column;gap:6px}
+.stepper .lbl{font-size:.74rem;font-weight:600;color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.step{min-width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.step.done{background:var(--accent-soft);border-color:var(--accent)}
+.step.allok{background:var(--ok-soft);border-color:var(--ok)}
+.step.part{background:var(--bad-soft);border-color:var(--bad)}
+.step.cur{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media (min-width:900px){
+  .grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .passage{position:sticky;top:16px}
+}
+.passage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.pill{display:inline-block;align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px}
+.passage h2{font-size:1.3rem;line-height:1.25}
+.passage .intro{font-size:.82rem;color:var(--muted)}
+.passage .body{display:flex;flex-direction:column;gap:12px;font-family:var(--font-read);font-size:1.04rem;line-height:1.78;max-width:65ch}
+.qs{display:flex;flex-direction:column;gap:14px;min-width:0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.qnum{font-weight:700}
+.qtype{font-size:.76rem;color:var(--muted);font-weight:600}
+.qtext{font-weight:500}
+.hint{font-size:.8rem;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--surface)}
+.opt input{margin:3px 0 0;accent-color:var(--accent);width:16px;height:16px}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt .key{font-size:.78rem;font-weight:700;color:var(--muted);width:1.3em;text-align:center;margin-top:2px}
+.opt.ok,.opt.ok:has(input:checked){border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad,.opt.bad:has(input:checked){border-color:var(--bad);background:var(--bad-soft)}
+.opt .tag{font-size:.7rem;font-weight:700;margin-top:3px;white-space:nowrap}
+.opt.ok .tag{color:var(--ok)} .opt.bad .tag{color:var(--bad)}
+.tbl-wrap{overflow-x:auto}
+table.bs{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bs th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center;padding:8px;background:var(--bg)}
+.bs th:first-child{text-align:left}
+.bs td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle;text-align:center}
+.bs td:first-child{text-align:left;padding-left:12px}
+.bs td:nth-child(2),.bs td:nth-child(3),.bs th:nth-child(2),.bs th:nth-child(3){width:68px}
+.bs td.ok{background:var(--ok-soft)} .bs td.bad{background:var(--bad-soft)}
+.bs input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.rad{display:inline-flex;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.status{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px}
+.status.ok{background:var(--ok-soft);color:var(--ok)}
+.status.bad{background:var(--bad-soft);color:var(--bad)}
+.exp{border-top:1px dashed var(--line);padding-top:10px;font-size:.9rem;display:flex;flex-direction:column;gap:2px}
+.exp strong{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn[disabled]{opacity:.45;cursor:default}
+.warn{background:var(--bad-soft);border:1px solid var(--bad);border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.score .big{font-size:3.4rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.score .big small{font-size:1.1rem;color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.stat b{font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.row .t{min-width:0}
+.row .n{font-weight:700;font-variant-numeric:tabular-nums}
+.row .meter{grid-column:1 / -1}
+.muted{color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header id="head"></header>
+  <main id="main"></main>
+</div>
+
+<script>
+var TEXTS = [
+{ jenis:"Fiksi", judul:"Subuh di Pasar Apung",
+  p:[
+   "Kabut tipis masih menggantung di atas Sungai Barito ketika Nenek Halimah mendayung jukungnya ke tengah arus. Dari kejauhan terdengar denting lonceng kecil dan teriakan para pedagang yang saling menawarkan dagangan. Aroma kayu manis dan jahe hangat dari dapur terapung bercampur dengan bau lumpur yang naik dari tepian. Langit di ufuk timur baru bersemu jingga.",
+   "Jukung-jukung berdesakan, saling bersentuhan lambung dengan bunyi gedebuk pelan. Tumpukan pisang, semangka, dan sayuran hijau tertata di atas geladak kecil. Seorang pedagang berkain sarung menyodorkan semangkuk soto banjar kepada pembeli tanpa berpindah dari perahunya. Nenek Halimah tersenyum, lalu melempar tali ke jukung di sebelahnya agar perahu mereka tidak hanyut."
+  ],
+  qs:[
+   {t:"pg", q:"Kosakata “kabut tipis” dan “ufuk timur baru bersemu jingga” menggambarkan latar waktu cerita, yaitu ....",
+    o:["tengah malam","siang hari yang terik","subuh menjelang pagi","senja menjelang malam"], a:2,
+    e:"Kabut tipis dan ufuk timur yang baru bersemu jingga menandakan matahari belum terbit, yaitu subuh menjelang pagi. Senja juga berwarna jingga, tetapi terjadi di ufuk barat dan tidak disertai kabut pagi."},
+   {t:"kk", q:"Pilih kosakata yang menunjukkan bahwa latar tempat cerita berada di perairan sungai.",
+    o:["arus","geladak","ufuk","tepian","semangka"], a:[0,1,3],
+    e:"Arus, geladak (lantai perahu), dan tepian (pinggir sungai) berkaitan langsung dengan sungai dan perahu. Ufuk merujuk pada langit, sedangkan semangka hanyalah dagangan."},
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Jukung merupakan objek yang berfungsi sebagai alat angkut sekaligus tempat berdagang.",true],
+       ["Latar tempat cerita adalah pasar tradisional di daratan.",false],
+       ["Kata “berdesakan” dan “teriakan” membangun suasana yang ramai.",true],
+       ["Frasa “bau lumpur” menunjukkan latar tempat berada di pegunungan.",false]],
+    e:"Pernyataan 1 dan 3 sesuai teks. Pernyataan 2 salah karena pasar berada di atas sungai (pasar apung). Pernyataan 4 salah karena bau lumpur justru menguatkan latar tepian sungai."}
+  ]},
+{ jenis:"Nonfiksi", judul:"Hutan Mangrove",
+  p:[
+   "Hutan mangrove tumbuh di zona pasang surut pantai berlumpur, tempat air tawar dari sungai bertemu dengan air laut. Pohon bakau memiliki akar tunjang yang mencuat dari batang dan menancap kuat di lumpur. Sementara itu, api-api dan pedada menumbuhkan akar napas berbentuk runcing yang mencuat ke permukaan tanah agar dapat menyerap oksigen ketika air pasang.",
+   "Kawasan ini menjadi tempat berlindung dan berkembang biak bagi kepiting bakau, udang, dan ikan kecil. Di antara dahannya, burung bangau dan kuntul sering bertengger sambil mengintai mangsa. Karena perakarannya yang rapat, hutan ini mampu meredam hantaman ombak dan mencegah abrasi.",
+   "Sayangnya, banyak mangrove ditebang dan diubah menjadi tambak. Akibatnya, garis pantai terkikis dan satwa kehilangan tempat tinggal."
+  ],
+  qs:[
+   {t:"kk", q:"Pilih kosakata yang menunjukkan latar kawasan pesisir dalam teks.",
+    o:["pasang surut","abrasi","bertengger","berlumpur","mengintai"], a:[0,1,3],
+    e:"Pasang surut, abrasi, dan berlumpur adalah kosakata khas kawasan pantai. Bertengger dan mengintai menggambarkan perilaku burung, bukan ciri latar."},
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Kepiting bakau, udang, dan ikan kecil adalah objek hewan yang hidup di kawasan mangrove.",true],
+       ["Akar tunjang mencuat dari permukaan tanah dan berbentuk runcing.",false],
+       ["Kata “bertengger” menunjukkan bahwa burung berada di dahan pohon.",true],
+       ["Latar kawasan dalam teks adalah dataran tinggi yang hanya berair tawar.",false]],
+    e:"Akar tunjang mencuat dari batang, sedangkan akar napas yang runcing mencuat dari tanah. Mangrove tumbuh di pesisir tempat air tawar bertemu air laut, bukan di dataran tinggi."},
+   {t:"pg", q:"Objek yang digambarkan dengan kata “runcing” dan “mencuat ke permukaan tanah” adalah ....",
+    o:["akar tunjang","dahan","ranting kecil","akar napas"], a:3,
+    e:"Akar yang runcing dan mencuat ke permukaan tanah untuk menyerap oksigen disebut akar napas. Akar tunjang mencuat dari batang."}
+  ]},
+{ jenis:"Fiksi", judul:"Rumah di Ujung Gang",
+  p:[
+   "Engsel pintu rumah itu berderit panjang ketika Raka mendorongnya. Debu beterbangan, menari-nari dalam seberkas cahaya yang menerobos celah genting yang bocor. Di ruang tengah, kursi rotan yang anyamannya mengelupas berjajar mengelilingi meja bundar berlapis kain putih yang telah menguning. Sarang laba-laba bergelantungan di sudut plafon.",
+   "Raka melangkah hati-hati menaiki tangga kayu yang rapuh. Setiap injakan menimbulkan bunyi berkeretak, seolah-olah rumah itu mengeluh. Di loteng, ia menemukan sebuah peti besi berkarat dan lemari jati dengan kaca yang retak. Bau apak dan lembap menusuk hidungnya."
+  ],
+  qs:[
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Frasa “celah genting yang bocor” menunjukkan bagian atap rumah mengalami kerusakan.",true],
+       ["Kursi rotan dan meja bundar berada di ruang tengah.",true],
+       ["Tangga kayu digambarkan masih kokoh dan kuat.",false],
+       ["Kata “lembap” menggambarkan udara di loteng yang kering.",false]],
+    e:"Celah genting yang bocor menandakan atap rusak, dan kursi rotan serta meja bundar disebut di ruang tengah. Tangga digambarkan rapuh, bukan kokoh, dan lembap berarti agak basah, bukan kering."},
+   {t:"pg", q:"Kosakata “berderit”, “menguning”, “berkarat”, dan “apak” secara bersama-sama menggambarkan latar berupa ....",
+    o:["rumah lama yang terbengkalai","rumah baru yang megah","gudang yang baru dibersihkan","ruang rapat yang modern"], a:0,
+    e:"Berderit, menguning, berkarat, dan apak lazim dipakai untuk benda lama yang lama tidak dirawat, sehingga latarnya adalah rumah lama yang terbengkalai."},
+   {t:"kk", q:"Pilih objek yang ditemukan Raka di loteng.",
+    o:["peti besi berkarat","kursi rotan","lemari jati","meja bundar","sarang laba-laba"], a:[0,2],
+    e:"Peti besi berkarat dan lemari jati ditemukan di loteng. Kursi rotan dan meja bundar ada di ruang tengah, sedangkan sarang laba-laba bergelantungan di sudut plafon."}
+  ]},
+{ jenis:"Nonfiksi", judul:"Kapal Pinisi",
+  p:[
+   "Pinisi adalah kapal layar tradisional buatan suku Bugis dan Konjo di Sulawesi Selatan. Lambungnya dibangun dari kayu ulin, bitti, dan jati tanpa gambar rancang tertulis. Dua tiang utama menjulang di tengah geladak, menopang tujuh layar berbentuk segitiga dan persegi yang dipasang bertingkat.",
+   "Pembuatan pinisi berpusat di Tanah Beru, Bulukumba, sebuah desa pesisir. Para pengrajin, atau panrita lopi, bekerja di tepi pantai berpasir, membentuk papan-papan lengkung menjadi kerangka lunas yang kokoh. Bunyi palu dan ketam kayu terdengar dari pagi hingga sore.",
+   "Sejak 2017, pembuatan kapal pinisi diakui UNESCO sebagai warisan budaya takbenda. Kini kapal ini tidak hanya mengangkut barang, tetapi juga dipakai sebagai kapal wisata di perairan Labuan Bajo."
+  ],
+  qs:[
+   {t:"pg", q:"Pada kalimat “Dua tiang utama menjulang di tengah geladak”, kata “geladak” merujuk pada ....",
+    o:["tali penambat kapal","dek atau lantai bagian atas kapal","bagian dasar lambung kapal","layar yang dipasang bertingkat"], a:1,
+    e:"Tiang berdiri di atas lantai kapal. Karena tiang menjulang “di tengah geladak”, geladak berarti dek atau lantai bagian atas kapal."},
+   {t:"kk", q:"Pilih kosakata yang menunjukkan latar tempat pembuatan kapal pinisi.",
+    o:["desa pesisir","tepi pantai berpasir","perairan Labuan Bajo","Tanah Beru, Bulukumba","tiang utama"], a:[0,1,3],
+    e:"Desa pesisir, tepi pantai berpasir, dan Tanah Beru, Bulukumba adalah tempat pembuatan kapal. Labuan Bajo adalah tempat kapal dipakai berwisata, dan tiang utama adalah bagian kapal."},
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Pinisi memiliki tujuh layar yang berbentuk segitiga dan persegi.",true],
+       ["Papan-papan lengkung dibentuk menjadi kerangka lunas kapal.",true],
+       ["Bunyi palu dan ketam kayu menunjukkan latar waktu malam hari.",false],
+       ["Labuan Bajo disebut sebagai pusat pembuatan pinisi.",false]],
+    e:"Teks menyebut tujuh layar segitiga dan persegi serta papan lengkung yang dibentuk menjadi kerangka lunas. Pengerjaan berlangsung dari pagi hingga sore, dan pusat pembuatannya adalah Tanah Beru."}
+  ]},
+{ jenis:"Fiksi", judul:"Hujan di Peron",
+  p:[
+   "Hujan deras mengguyur peron Stasiun Tugu sejak sore. Atap seng bergemuruh seperti ditabuh ribuan jari. Lampu-lampu neon berpendar kekuningan, memantul di lantai ubin yang basah. Di bangku besi yang panjang, Dian duduk memeluk ranselnya sambil menatap papan jadwal yang berkedip-kedip.",
+   "Pengeras suara mengumumkan bahwa keberangkatan kereta menuju Jakarta tertunda tiga puluh menit. Para penumpang mengeluh pelan. Seorang bapak menyeruput kopi dari gelas plastik, sementara pedagang asongan menawarkan nasi bungkus dan air mineral dengan suara serak.",
+   "Dari kejauhan, sebuah lokomotif membunyikan klakson panjang. Dian bangkit, menenteng ranselnya, lalu melangkah ke tepi peron sambil memandangi rel yang berkilat diterpa lampu."
+  ],
+  qs:[
+   {t:"kk", q:"Pilih objek yang menjadi bagian dari bangunan atau fasilitas stasiun.",
+    o:["atap seng","papan jadwal","tas ransel","gelas plastik","lantai ubin"], a:[0,1,4],
+    e:"Atap seng, papan jadwal, dan lantai ubin adalah bagian bangunan atau fasilitas stasiun. Ransel dan gelas plastik adalah barang milik orang."},
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Kata “peron” dan “lokomotif” menunjukkan latar tempat berupa stasiun kereta api.",true],
+       ["Keberangkatan kereta menuju Jakarta dipercepat tiga puluh menit.",false],
+       ["Gerimis ringan turun di peron sejak sore.",false],
+       ["Dian duduk di bangku besi yang panjang saat menunggu.",true]],
+    e:"Peron dan lokomotif adalah kosakata khas stasiun, dan Dian duduk di bangku besi yang panjang. Kereta justru tertunda tiga puluh menit, dan hujan yang turun adalah hujan deras, bukan gerimis."},
+   {t:"pg", q:"Kosakata “sejak sore” dan “lampu-lampu neon berpendar” menunjukkan latar waktu ....",
+    o:["pagi hari","siang yang terik","sore hingga malam hari","dini hari"], a:2,
+    e:"Hujan turun sejak sore dan lampu neon sudah berpendar, sehingga latar waktunya sore hingga malam hari."}
+  ]},
+{ jenis:"Nonfiksi", judul:"Kawah Ijen",
+  p:[
+   "Kawah Ijen di Banyuwangi, Jawa Timur, dikenal sebagai danau asam terbesar di dunia. Dari tepi kawah, pengunjung dapat melihat danau berwarna hijau toska yang tenang di dasar cekungan raksasa. Dinding kawah yang curam tersusun atas batuan vulkanik berwarna kelabu dan kekuningan.",
+   "Di dasar kawah, para penambang memikul bongkahan belerang dari lubang solfatara yang terus mengepulkan asap putih menyengat. Belerang berwarna kuning cerah itu dipecah menjadi balok-balok sebelum diangkut menuruni lereng.",
+   "Pada dini hari, pendaki kerap menyaksikan fenomena api biru, yaitu pembakaran gas belerang yang tampak menyala biru dalam gelap. Karena gasnya beracun, pengunjung wajib mengenakan masker."
+  ],
+  qs:[
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Fenomena api biru disaksikan pendaki pada dini hari.",true],
+       ["Bongkahan belerang dipecah setelah diangkut menuruni lereng.",false],
+       ["Kata “curam” menggambarkan dinding kawah yang landai.",false],
+       ["Kata “menyengat” menggambarkan asap yang berbau tajam.",true]],
+    e:"Api biru disaksikan pada dini hari dan asap solfatara berbau menyengat (tajam). Belerang dipecah sebelum diangkut menuruni lereng, dan dinding kawah digambarkan curam, bukan landai."},
+   {t:"pg", q:"Kosakata “kawah”, “vulkanik”, “solfatara”, dan “lereng” secara bersama-sama menggambarkan latar berupa ....",
+    o:["pantai berpasir","hutan hujan dataran rendah","padang sabana kering","kawasan pegunungan vulkanik"], a:3,
+    e:"Kawah, batuan vulkanik, solfatara, dan lereng adalah ciri kawasan gunung berapi."},
+   {t:"kk", q:"Pilih pasangan objek dan warna yang sesuai dengan teks.",
+    o:["danau – hijau toska","asap solfatara – hitam pekat","belerang – kuning cerah","dinding kawah – merah muda","api – biru"], a:[0,2,4],
+    e:"Danau berwarna hijau toska, belerang berwarna kuning cerah, dan api tampak menyala biru. Asap solfatara berwarna putih, bukan hitam, dan dinding kawah berwarna kelabu dan kekuningan."}
+  ]},
+{ jenis:"Fiksi", judul:"Sepenggalah di Sawah",
+  p:[
+   "Matahari baru sepenggalah ketika Pak Darto menggiring dua ekor kerbau ke petak sawah di kaki bukit. Lumpur hitam yang pekat menempel hingga ke lututnya. Di pematang, air irigasi mengalir gemericik melalui bambu yang dibelah dua, lalu tumpah ke petak yang berundak-undak.",
+   "Pak Darto memasang bajak pada pundak kerbau, kemudian menghela keduanya dengan seruan lantang. Padi di petak sebelah masih hijau dan baru berbulir, tanpa satu pun yang menguning. Di bawah dangau yang reyot beratap rumbia, istrinya menggelar tikar dan membuka bungkusan nasi jagung beserta ikan asin."
+  ],
+  qs:[
+   {t:"pg", q:"Frasa “matahari baru sepenggalah” menggambarkan latar waktu ....",
+    o:["fajar ketika ayam berkokok","pagi hari ketika matahari belum tinggi","tengah hari yang terik","malam hari"], a:1,
+    e:"Sepenggalah menunjuk ketinggian matahari sekitar satu galah di atas cakrawala, yaitu pagi hari ketika matahari belum tinggi."},
+   {t:"kk", q:"Pilih kosakata yang menjadi ciri latar pedesaan dengan lahan pertanian.",
+    o:["pematang","dangau","petak sawah","lampu neon","loteng"], a:[0,1,2],
+    e:"Pematang, dangau, dan petak sawah adalah ciri lahan pertanian di desa. Lampu neon dan loteng lebih lazim ada di stasiun atau bangunan kota."},
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Dangau digambarkan sebagai bangunan yang kokoh.",false],
+       ["Bambu yang dibelah dua berfungsi sebagai saluran air.",true],
+       ["Frasa “lumpur hitam yang pekat” menggambarkan sawah yang becek.",true],
+       ["Padi di petak sebelah sudah menguning dan siap dipanen.",false]],
+    e:"Dangau digambarkan reyot, bukan kokoh. Padi di petak sebelah masih hijau, belum menguning. Bambu dibelah dua dipakai mengalirkan air, dan lumpur pekat menandakan sawah yang becek."}
+  ]},
+{ jenis:"Nonfiksi", judul:"Taman Nasional Komodo",
+  p:[
+   "Taman Nasional Komodo di Nusa Tenggara Timur memiliki lanskap yang khas. Bukit-bukit savana menguning saat kemarau, sedangkan teluk-teluknya berpasir merah muda. Padang rumput kering dan pohon lontar yang meranggas mendominasi daratannya, dengan curah hujan yang rendah sepanjang tahun.",
+   "Penghuni paling terkenal kawasan ini adalah komodo, kadal terbesar di dunia dengan panjang hingga tiga meter. Tubuhnya bersisik kasar berwarna abu-abu kecokelatan, berekor kokoh, dan berlidah bercabang yang terus menjulur untuk mengendus mangsa. Komodo memburu rusa timur, babi hutan, dan kerbau.",
+   "Di perairan sekitarnya, terumbu karang yang beraneka warna menjadi rumah bagi pari manta dan penyu. Karena kekayaan alamnya, kawasan ini ditetapkan UNESCO sebagai warisan dunia pada 1991."
+  ],
+  qs:[
+   {t:"kk", q:"Pilih ciri fisik komodo yang disebutkan dalam teks.",
+    o:["bersisik kasar","berlidah bercabang","berkulit licin","berekor kokoh","bercangkang keras"], a:[0,1,3],
+    e:"Komodo digambarkan bersisik kasar, berlidah bercabang, dan berekor kokoh. Teks tidak menyebut kulit licin atau cangkang."},
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Teluk berpasir merah muda termasuk bagian latar tempat dalam teks.",true],
+       ["Komodo menggunakan lidahnya untuk mengendus mangsa.",true],
+       ["Pohon lontar yang meranggas menunjukkan suasana lembap dan subur.",false],
+       ["Terumbu karang beraneka warna terdapat di daratan pulau.",false]],
+    e:"Teluk merah muda adalah bagian latar, dan lidah komodo dipakai mengendus mangsa. Pohon lontar yang meranggas menunjukkan kondisi kering, dan terumbu karang berada di perairan."},
+   {t:"pg", q:"Kosakata “savana”, “meranggas”, dan “kemarau” menggambarkan lanskap berupa ....",
+    o:["daerah kering berpadang rumput","hutan hujan yang lembap","rawa yang tergenang","pegunungan bersalju"], a:0,
+    e:"Savana, meranggas (gugur daun), dan kemarau menunjukkan daerah kering dengan padang rumput."}
+  ]},
+{ jenis:"Fiksi", judul:"Dapur Nenek",
+  p:[
+   "Asap tipis mengepul dari tungku tanah liat di sudut dapur Nenek. Kayu bakar berderak, memercikkan bunga api kecil. Di atasnya, kuali hitam legam berisi gulai yang menggelegak, menebarkan aroma santan, serai, dan kunyit. Dinding bilik bambu dipenuhi jelaga, sementara lesung batu tergeletak di bawah jendela kecil.",
+   "Salma menumbuk cabai di cobek sambil sesekali menyeka peluh di dahinya. Nenek mengaduk gulai dengan sudip kayu yang panjang. Di dinding, rak anyaman menyimpan piring seng dan gelas kaleng yang penyok di beberapa sisi."
+  ],
+  qs:[
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Gulai yang menggelegak menunjukkan kuali sedang dipanaskan.",true],
+       ["Dinding dapur terbuat dari batu bata yang bersih.",false],
+       ["Piring seng dan gelas kaleng menandakan perabot yang sederhana.",true],
+       ["Aroma di dapur hanya berasal dari cabai yang ditumbuk.",false]],
+    e:"Gulai yang menggelegak menunjukkan sedang dimasak di atas tungku. Dinding dapur berupa bilik bambu yang dipenuhi jelaga, dan aromanya berasal dari santan, serai, dan kunyit. Piring seng dan gelas kaleng menunjukkan perabot sederhana."},
+   {t:"pg", q:"Kosakata “tungku tanah liat”, “kayu bakar”, dan “jelaga” menggambarkan dapur yang ....",
+    o:["modern dan serba listrik","mewah seperti restoran","tradisional dan sederhana","steril seperti laboratorium"], a:2,
+    e:"Tungku tanah liat, kayu bakar, dan jelaga adalah ciri dapur tradisional yang sederhana."},
+   {t:"kk", q:"Pilih peralatan dapur yang disebutkan dalam teks.",
+    o:["tungku tanah liat","kompor gas","kuali","cobek","blender"], a:[0,2,3],
+    e:"Teks menyebut tungku tanah liat, kuali, dan cobek. Kompor gas dan blender tidak disebut sama sekali."}
+  ]},
+{ jenis:"Nonfiksi", judul:"Museum Fatahillah",
+  p:[
+   "Museum Fatahillah berdiri megah di sisi selatan lapangan Kota Tua, Jakarta. Gedung bergaya kolonial Belanda ini dahulu berfungsi sebagai balai kota (Stadhuis) pada abad ke-18. Bangunan berlantai dua tersebut berpilar besar, berjendela tinggi berdaun kayu, dan beratap pelana dengan menara kecil di bagian tengahnya.",
+   "Di dalamnya, pengunjung dapat melihat mebel antik berukir, lukisan tokoh Batavia, dan prasasti kuno. Di bawah tanah terdapat penjara yang lembap dengan bola-bola besi yang dahulu dirantaikan pada kaki tahanan. Suasana ruangan ini pengap dan temaram.",
+   "Di halaman depan, pengunjung dapat menyewa sepeda ontel berwarna-warni lengkap dengan topi lebar. Lapangan Kota Tua dikelilingi kafe-kafe tua dan pedagang kaki lima yang ramai sejak pagi."
+  ],
+  qs:[
+   {t:"pg", q:"Kosakata “lembap”, “pengap”, dan “temaram” menggambarkan ruang bawah tanah sebagai tempat yang ....",
+    o:["sejuk dan terang","kurang udara segar dan minim cahaya","kering dan lapang","hangat dan ramai"], a:1,
+    e:"Lembap berarti agak basah, pengap berarti kurang udara segar, dan temaram berarti remang-remang atau kurang cahaya."},
+   {t:"kk", q:"Pilih ciri fisik bangunan Museum Fatahillah menurut teks.",
+    o:["berlantai dua","berpilar besar","berkubah emas","beratap pelana","berdinding kaca"], a:[0,1,3],
+    e:"Teks menyebut gedung berlantai dua, berpilar besar, dan beratap pelana. Kubah emas dan dinding kaca tidak disebut."},
+   {t:"bs", q:"Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan teks.",
+    s:[["Bola-bola besi merupakan objek yang ada di penjara bawah tanah.",true],
+       ["Sepeda ontel disewakan di halaman belakang museum.",false],
+       ["Lapangan Kota Tua dikelilingi kafe tua dan pedagang kaki lima.",true],
+       ["Pada masa lalu, gedung itu berfungsi sebagai tempat tinggal gubernur.",false]],
+    e:"Bola besi ada di penjara bawah tanah, dan lapangan dikelilingi kafe tua serta pedagang kaki lima. Sepeda ontel disewakan di halaman depan, dan gedung dahulu berfungsi sebagai balai kota."}
+  ]}
+];
+
+var LABEL = {pg:"Pilihan ganda", kk:"Pilihan ganda kompleks", bs:"Benar–Salah"};
+var HINT  = {pg:"Pilih satu jawaban yang paling tepat.", kk:"Pilih lebih dari satu jawaban yang benar.", bs:"Tentukan benar atau salah untuk setiap pernyataan."};
+var QS = [];
+TEXTS.forEach(function(t, ti){ t.qs.forEach(function(q, qi){ q.ti = ti; q.qi = qi; q.n = QS.length; QS.push(q); }); });
+
+var state = {
+  view: "quiz", cur: 0, review: false, warn: false,
+  ans: QS.map(function(q){ return q.t === "pg" ? null : q.t === "kk" ? [] : q.s.map(function(){ return null; }); })
+};
+
+function answered(n){
+  var q = QS[n], a = state.ans[n];
+  if (q.t === "pg") return a !== null;
+  if (q.t === "kk") return a.length > 0;
+  return a.every(function(v){ return v !== null; });
+}
+function correct(n){
+  var q = QS[n], a = state.ans[n];
+  if (q.t === "pg") return a === q.a;
+  if (q.t === "kk") return a.length === q.a.length && q.a.every(function(i){ return a.indexOf(i) > -1; });
+  return q.s.every(function(r, i){ return a[i] === r[1]; });
+}
+function countAnswered(){ return QS.filter(function(q){ return answered(q.n); }).length; }
+function score(){ return QS.filter(function(q){ return correct(q.n); }).length; }
+function textQs(ti){ return QS.filter(function(q){ return q.ti === ti; }); }
+
+function headHTML(){
+  var top = '<div class="bar"><div><p class="kicker">TKA SMP · Kelas 9</p><h1>Latihan Bahasa Indonesia</h1>' +
+    '<p class="sub">Mengidentifikasi objek dan/atau latar berdasarkan kosakata yang digunakan dalam teks fiksi atau nonfiksi.</p></div>';
+  if (state.view === "result") return top + '</div>';
+  top += '<div class="count">' + (state.review ? "Mode tinjauan" : "Terjawab " + countAnswered() + " dari " + QS.length) + '</div></div>';
+  var steps = TEXTS.map(function(t, i){
+    var qs = textQs(i), cls = "step";
+    if (state.review){
+      var ok = qs.filter(function(q){ return correct(q.n); }).length;
+      cls += ok === qs.length ? " allok" : " part";
+    } else if (qs.every(function(q){ return answered(q.n); })) cls += " done";
+    if (i === state.cur) cls += " cur";
+    return '<button class="' + cls + '" data-act="go" data-i="' + i + '" aria-label="Teks ' + (i+1) + '"' + (i === state.cur ? ' aria-current="step"' : '') + '>' + (i+1) + '</button>';
+  }).join("");
+  return top + '<div class="stepper" style="margin-top:14px"><span class="lbl">Teks bacaan</span><div class="steps">' + steps + '</div></div>';
+}
+
+function qHTML(q, review){
+  var a = state.ans[q.n], dis = review ? " disabled" : "", body = "";
+  if (q.t === "pg"){
+    body = '<div class="opts">' + q.o.map(function(o, i){
+      var c = "", tag = "";
+      if (review){
+        if (i === q.a){ c = " ok"; tag = '<span class="tag">Kunci</span>'; }
+        else if (a === i){ c = " bad"; tag = '<span class="tag">Jawabanmu</span>'; }
+      }
+      return '<label class="opt' + c + '"><input type="radio" name="q' + q.n + '" data-q="' + q.n + '" data-v="' + i + '"' + (a === i ? " checked" : "") + dis + '><span class="key">' + "ABCD".charAt(i) + '</span><span>' + o + '</span>' + tag + '</label>';
+    }).join("") + '</div>';
+  } else if (q.t === "kk"){
+    body = '<div class="opts">' + q.o.map(function(o, i){
+      var isKey = q.a.indexOf(i) > -1, chosen = a.indexOf(i) > -1, c = "", tag = "";
+      if (review){
+        if (isKey){ c = " ok"; tag = '<span class="tag">' + (chosen ? "Tepat" : "Terlewat") + '</span>'; }
+        else if (chosen){ c = " bad"; tag = '<span class="tag">Keliru</span>'; }
+      }
+      return '<label class="opt' + c + '"><input type="checkbox" data-q="' + q.n + '" data-v="' + i + '"' + (chosen ? " checked" : "") + dis + '><span class="key">' + "ABCDE".charAt(i) + '</span><span>' + o + '</span>' + tag + '</label>';
+    }).join("") + '</div>';
+  } else {
+    body = '<div class="tbl-wrap"><table class="bs"><thead><tr><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr></thead><tbody>' +
+      q.s.map(function(r, i){
+        var v = a[i];
+        function cell(val){
+          var c = "";
+          if (review){ if (r[1] === val) c = "ok"; else if (v === val) c = "bad"; }
+          return '<td class="' + c + '"><label class="rad"><input type="radio" name="q' + q.n + "_" + i + '" data-q="' + q.n + '" data-r="' + i + '" data-v="' + val + '"' + (v === val ? " checked" : "") + dis + '><span class="sr">' + (val ? "Benar" : "Salah") + ' untuk pernyataan ' + (i+1) + '</span></label></td>';
+        }
+        return '<tr><td>' + r[0] + '</td>' + cell(true) + cell(false) + '</tr>';
+      }).join("") + '</tbody></table></div>';
+  }
+  var status = "", exp = "";
+  if (review){
+    var ok = correct(q.n);
+    status = '<span class="status ' + (ok ? "ok" : "bad") + '">' + (ok ? "Benar" : answered(q.n) ? "Kurang tepat" : "Belum dijawab") + '</span>';
+    exp = '<div class="exp"><strong>Pembahasan</strong><p>' + q.e + '</p></div>';
+  }
+  return '<section class="q"><div class="qhead"><span class="qnum">Soal ' + (q.n+1) + '</span>' + (status || '<span class="qtype">' + LABEL[q.t] + '</span>') + '</div>' +
+    (review ? '<span class="qtype">' + LABEL[q.t] + '</span>' : '') +
+    '<p class="qtext">' + q.q + '</p><p class="hint">' + HINT[q.t] + '</p>' + body + exp + '</section>';
+}
+
+function quizHTML(){
+  var t = TEXTS[state.cur], qs = textQs(state.cur), first = qs[0].n + 1, last = qs[qs.length-1].n + 1;
+  var passage = '<article class="passage"><span class="pill">Teks ' + (state.cur+1) + ' · ' + t.jenis + '</span><h2>' + t.judul + '</h2>' +
+    '<p class="intro">Bacalah teks berikut, lalu jawab soal nomor ' + first + ' sampai ' + last + '.</p><div class="body">' +
+    t.p.map(function(p){ return '<p>' + p + '</p>'; }).join("") + '</div></article>';
+  var warn = "";
+  if (state.warn && !state.review){
+    var un = QS.length - countAnswered();
+    warn = '<div class="warn"><span><b>' + un + ' soal</b> belum dijawab atau belum lengkap. Soal tersebut dihitung salah.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="keep">Lanjut mengerjakan</button><button class="btn primary" data-act="finish2">Kumpulkan sekarang</button></span></div>';
+  }
+  var nav = '<div class="nav"><button class="btn" data-act="prev"' + (state.cur === 0 ? " disabled" : "") + '>‹ Teks sebelumnya</button>';
+  if (state.cur < TEXTS.length - 1) nav += '<button class="btn primary" data-act="next">Teks berikutnya ›</button>';
+  else nav += state.review ? '<button class="btn primary" data-act="back">Kembali ke skor</button>' : '<button class="btn primary" data-act="finish">Selesai dan lihat skor</button>';
+  nav += '</div>';
+  if (state.review) nav = '<div class="nav"><button class="btn" data-act="back">‹ Kembali ke skor</button><span style="display:flex;gap:8px"><button class="btn" data-act="prev"' + (state.cur === 0 ? " disabled" : "") + '>‹ Sebelumnya</button><button class="btn primary" data-act="next"' + (state.cur === TEXTS.length - 1 ? " disabled" : "") + '>Berikutnya ›</button></span></div>';
+  return warn + '<div class="grid">' + passage + '<div class="qs">' + qs.map(function(q){ return qHTML(q, state.review); }).join("") + '</div></div><div style="margin-top:18px">' + nav + '</div>';
+}
+
+function resultHTML(){
+  var s = score(), nilai = Math.round(s / QS.length * 100), un = QS.length - countAnswered();
+  function by(t){ var l = QS.filter(function(q){ return q.t === t; }); return {ok: l.filter(function(q){ return correct(q.n); }).length, all: l.length}; }
+  var stats = ["pg","kk","bs"].map(function(t){
+    var r = by(t);
+    return '<div class="stat"><span class="muted">' + LABEL[t] + '</span><b>' + r.ok + ' dari ' + r.all + ' benar</b><div class="meter"><i style="width:' + (r.ok / r.all * 100) + '%"></i></div></div>';
+  }).join("");
+  var rows = TEXTS.map(function(t, i){
+    var qs = textQs(i), ok = qs.filter(function(q){ return correct(q.n); }).length;
+    return '<button class="row" data-act="rev" data-i="' + i + '"><span class="t"><b>Teks ' + (i+1) + '</b> · ' + t.judul + ' <span class="muted">(' + t.jenis + ')</span></span><span class="n">' + ok + '/' + qs.length + '</span><div class="meter"><i style="width:' + (ok / qs.length * 100) + '%"></i></div></button>';
+  }).join("");
+  return '<section class="card"><p class="kicker">Hasil latihan</p><div class="score"><div class="big">' + nilai + '<small>/100</small></div><p><b>' + s + ' dari ' + QS.length + ' soal</b> dijawab benar' + (un ? ' · ' + un + ' soal belum dijawab atau belum lengkap' : '') + '.</p></div>' +
+    '<div class="stats">' + stats + '</div>' +
+    '<div><h2 style="font-size:1.05rem;margin-bottom:8px">Hasil per teks</h2><p class="hint" style="margin-bottom:10px">Pilih satu teks untuk melihat kunci dan pembahasannya.</p><div class="rows">' + rows + '</div></div>' +
+    '<div class="nav"><button class="btn primary" data-act="rev" data-i="0">Tinjau semua pembahasan</button><button class="btn" data-act="retry">Ulangi latihan</button></div></section>';
+}
+
+var headEl = document.getElementById("head"), mainEl = document.getElementById("main");
+function render(){
+  headEl.innerHTML = headHTML();
+  mainEl.innerHTML = state.view === "result" ? resultHTML() : quizHTML();
+}
+function top(){ try { window.scrollTo(0, 0); } catch (e) {} }
+
+document.addEventListener("change", function(e){
+  var t = e.target;
+  if (!t.dataset || t.dataset.q === undefined || state.review) return;
+  var n = +t.dataset.q, q = QS[n];
+  if (q.t === "pg") state.ans[n] = +t.dataset.v;
+  else if (q.t === "kk"){
+    var v = +t.dataset.v, a = state.ans[n], k = a.indexOf(v);
+    if (t.checked && k < 0) a.push(v); else if (!t.checked && k > -1) a.splice(k, 1);
+  } else state.ans[n][+t.dataset.r] = t.dataset.v === "true";
+  state.warn = false;
+  headEl.innerHTML = headHTML();
+  var w = mainEl.querySelector(".warn"); if (w) w.remove();
+});
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act]");
+  if (!b) return;
+  var act = b.dataset.act;
+  if (act === "go"){ state.cur = +b.dataset.i; state.warn = false; render(); top(); }
+  else if (act === "prev"){ state.cur = Math.max(0, state.cur - 1); render(); top(); }
+  else if (act === "next"){ state.cur = Math.min(TEXTS.length - 1, state.cur + 1); render(); top(); }
+  else if (act === "finish"){
+    if (countAnswered() < QS.length && !state.warn){ state.warn = true; render(); top(); return; }
+    state.view = "result"; state.review = false; state.warn = false; render(); top();
+  }
+  else if (act === "finish2"){ state.view = "result"; state.review = false; state.warn = false; render(); top(); }
+  else if (act === "keep"){ state.warn = false; render(); }
+  else if (act === "rev"){ state.view = "quiz"; state.review = true; state.cur = +b.dataset.i; render(); top(); }
+  else if (act === "back"){ state.view = "result"; state.review = false; render(); top(); }
+  else if (act === "retry"){
+    state.ans = QS.map(function(q){ return q.t === "pg" ? null : q.t === "kk" ? [] : q.s.map(function(){ return null; }); });
+    state.view = "quiz"; state.review = false; state.cur = 0; state.warn = false; render(); top();
+  }
+});
+
+render();
+</script>
+
+</body></html>
